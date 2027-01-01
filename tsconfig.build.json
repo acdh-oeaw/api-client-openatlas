@@ -1,0 +1,11 @@
+{
+	"$schema": "https://www.schemastore.org/tsconfig.json",
+	"extends": "@acdh-oeaw/tsconfig-lib",
+	"compilerOptions": {
+		"allowJs": false,
+		"checkJs": false,
+		"erasableSyntaxOnly": false,
+		"noPropertyAccessFromIndexSignature": false
+	},
+	"exclude": ["dist", "node_modules"]
+}

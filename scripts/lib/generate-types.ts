@@ -1,0 +1,190 @@
+/** The subset of JSON schema used by the OpenAPI document. */
+export interface Schema {
+	$ref?: string;
+	additionalProperties?: Schema | boolean;
+	anyOf?: Array<Schema>;
+	default?: unknown;
+	description?: string;
+	enum?: Array<unknown>;
+	items?: Schema;
+	properties?: Record<string, Schema>;
+	required?: Array<string>;
+	type?: string;
+}
+
+interface Parameter {
+	in: string;
+	name: string;
+	required?: boolean;
+	schema: Schema;
+}
+
+interface Operation {
+	parameters?: Array<Parameter>;
+	responses: Record<string, { content?: Record<string, { schema?: Schema | null }> }>;
+}
+
+export interface OpenApiDocument {
+	components: { schemas: Record<string, Schema> };
+	info: { version: string };
+	paths: Record<string, Record<string, Operation>>;
+}
+
+const supportedKeywords = new Set([
+	"$ref",
+	"additionalProperties",
+	"anyOf",
+	"enum",
+	"items",
+	"properties",
+	"required",
+	"type",
+	/** Annotations and validations, which don't change the type. */
+	"default",
+	"description",
+	"example",
+	"examples",
+	"format",
+	"maxLength",
+	"maximum",
+	"minLength",
+	"minimum",
+	"pattern",
+	"title",
+]);
+
+const refPrefix = "#/components/schemas/";
+
+export function generateTypes(document: OpenApiDocument): string {
+	const { schemas } = document.components;
+
+	function toType(schema: Schema, location: string, indent: string): string {
+		for (const keyword of Object.keys(schema)) {
+			if (!supportedKeywords.has(keyword)) {
+				throw new Error(`Unsupported keyword "${keyword}" in ${location}.`);
+			}
+		}
+
+		if (schema.$ref != null) {
+			const name = schema.$ref.slice(refPrefix.length);
+			if (!schema.$ref.startsWith(refPrefix) || !(name in schemas)) {
+				throw new Error(`Unresolvable reference "${schema.$ref}" in ${location}.`);
+			}
+			return name;
+		}
+
+		if (schema.anyOf != null) {
+			const types = schema.anyOf.map((s, i) =>
+				toType(s, `${location}.anyOf[${String(i)}]`, indent),
+			);
+			return Array.from(new Set(types)).join(" | ");
+		}
+
+		if (schema.enum != null) {
+			return schema.enum.map((value) => JSON.stringify(value)).join(" | ");
+		}
+
+		switch (schema.type) {
+			case "array": {
+				if (schema.items == null) throw new Error(`Missing array items in ${location}.`);
+				return `Array<${toType(schema.items, `${location}[]`, indent)}>`;
+			}
+			case "boolean":
+			case "null":
+			case "string": {
+				return schema.type;
+			}
+			case "integer":
+			case "number": {
+				return "number";
+			}
+			case "object": {
+				if (schema.properties == null) {
+					const { additionalProperties: values } = schema;
+					const type =
+						typeof values === "object" ? toType(values, `${location}{}`, indent) : "unknown";
+					return `Record<string, ${type}>`;
+				}
+				const required = new Set(schema.required);
+				const fields = Object.entries(schema.properties).map(([name, property]) => ({
+					name,
+					required: required.has(name),
+					schema: property,
+				}));
+				return toObject(fields, location, indent);
+			}
+			default: {
+				throw new Error(`Unsupported type "${String(schema.type)}" in ${location}.`);
+			}
+		}
+	}
+
+	function toObject(
+		fields: Array<{ name: string; required: boolean; schema: Schema }>,
+		location: string,
+		indent: string,
+	): string {
+		if (fields.length === 0) return "Record<never, never>";
+		const inner = `${indent}\t`;
+		const lines = fields.map(({ name, required, schema }) => {
+			const type = toType(schema, `${location}.${name}`, inner);
+			return `${toComment(schema, inner)}${inner}${toKey(name)}${required ? "" : "?"}: ${type};\n`;
+		});
+		return `{\n${lines.join("")}${indent}}`;
+	}
+
+	const types = Object.entries(schemas)
+		.toSorted(([a], [b]) => (a < b ? -1 : 1))
+		.map(([name, schema]) => {
+			const type = toType(schema, name, "");
+			const declaration = type.startsWith("{")
+				? `export interface ${name} ${type}`
+				: `export type ${name} = ${type};`;
+			return `${toComment(schema, "")}${declaration}\n`;
+		});
+
+	const paths = Object.entries(document.paths)
+		.toSorted(([a], [b]) => (a < b ? -1 : 1))
+		.map(([path, operations]) => {
+			const methods = Object.keys(operations);
+			if (methods.length !== 1 || operations.get == null) {
+				throw new Error(`Expected only a get operation in ${path}.`);
+			}
+			const { parameters = [], responses } = operations.get;
+			const fields = parameters.map(({ in: location, name, required = false, schema }) => {
+				if (location !== "path" && location !== "query") {
+					throw new Error(`Unsupported "${location}" parameter in ${path}.`);
+				}
+				return { name, required, schema };
+			});
+			const params = toObject(fields, path, "\t\t");
+			/** Responses in other formats, e.g. rdf or images, are typed by the endpoint. */
+			const schema = responses["200"]?.content?.["application/json"]?.schema;
+			const response = schema != null ? toType(schema, `${path} response`, "\t\t") : "unknown";
+			return `\t${JSON.stringify(path)}: {\n\t\tparams: ${params};\n\t\tresponse: ${response};\n\t};\n`;
+		});
+
+	return [
+		`/** Generated by \`scripts/generate-types.ts\` from version ${document.info.version} of the api, do not edit. */\n`,
+		...types,
+		`/** Path and query params, and the json response, by path. */\nexport interface Paths {\n${paths.join("")}}\n`,
+	].join("\n");
+}
+
+function toKey(name: string): string {
+	return /^[$A-Z_a-z][\w$]*$/.test(name) ? name : JSON.stringify(name);
+}
+
+function toComment(schema: Schema, indent: string): string {
+	const lines: Array<string> = [];
+	const description = schema.description
+		?.replaceAll(/<\/?br\s*\/?>/g, " ")
+		.replaceAll(/\s+/g, " ")
+		.replaceAll("*/", "*\\/")
+		.trim();
+	if (description != null && description !== "") lines.push(description);
+	if (schema.default != null) lines.push(`@default ${JSON.stringify(schema.default)}`);
+	if (lines.length === 0) return "";
+	if (lines.length === 1) return `${indent}/** ${lines.join("")} */\n`;
+	return `${indent}/**\n${lines.map((line) => `${indent} * ${line}\n`).join(`${indent} *\n`)}${indent} */\n`;
+}

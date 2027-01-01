@@ -1,0 +1,6022 @@
+{
+	"components": {
+		"schemas": {
+			"AgentItem": {
+				"properties": {
+					"class": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "The OpenAtlas entity class (e.g. 'person', 'group').",
+						"title": "Class"
+					},
+					"description": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Short description or biographical note.",
+						"title": "Description"
+					},
+					"id": {
+						"description": "Unique ID of the agent.",
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"description": "Full name or organizational label of the agent.",
+						"title": "Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"title": "AgentItem",
+				"type": "object"
+			},
+			"AgentListResponse": {
+				"properties": {
+					"data": {
+						"description": "List of registered agents and rights holders.",
+						"items": {
+							"$ref": "#/components/schemas/AgentItem"
+						},
+						"title": "Data",
+						"type": "array"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"title": "AgentListResponse",
+				"type": "object"
+			},
+			"ApiIndexResponse": {
+				"properties": {
+					"documentation": {
+						"description": "Full URL to the interactive API documentation UI.",
+						"title": "Documentation",
+						"type": "string"
+					},
+					"manual": {
+						"description": "Full URL to the technical reference manual.",
+						"title": "Manual",
+						"type": "string"
+					},
+					"name": {
+						"default": "OpenAtlas API",
+						"description": "Name of the API service.",
+						"title": "Name",
+						"type": "string"
+					},
+					"openapiSchema": {
+						"description": "Full URL to the OpenAPI v3 JSON specification.",
+						"title": "Openapischema",
+						"type": "string"
+					},
+					"version": {
+						"description": "Active API major version.",
+						"title": "Version",
+						"type": "string"
+					}
+				},
+				"required": [
+					"version",
+					"openapiSchema",
+					"documentation",
+					"manual"
+				],
+				"title": "ApiIndexResponse",
+				"type": "object"
+			},
+			"CaseStudyItem": {
+				"properties": {
+					"description": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Detailed description or abstract of the case study.",
+						"title": "Description"
+					},
+					"id": {
+						"description": "Unique ID of the case study.",
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"description": "Name or title of the case study.",
+						"title": "Name",
+						"type": "string"
+					},
+					"subCaseStudies": {
+						"description": "Nested child case studies or sub-projects.",
+						"items": {
+							"$ref": "#/components/schemas/CaseStudyItem"
+						},
+						"title": "Subcasestudies",
+						"type": "array"
+					},
+					"uuid": {
+						"description": "Universally unique identifier of the case study.",
+						"format": "uuid",
+						"title": "Uuid",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"uuid",
+					"name"
+				],
+				"title": "CaseStudyItem",
+				"type": "object"
+			},
+			"CaseStudyListResponse": {
+				"properties": {
+					"data": {
+						"description": "Hierarchical list of top-level case studies.",
+						"items": {
+							"$ref": "#/components/schemas/CaseStudyItem"
+						},
+						"title": "Data",
+						"type": "array"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"title": "CaseStudyListResponse",
+				"type": "object"
+			},
+			"DateModel": {
+				"properties": {
+					"comment": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Optional textual note on date derivation, uncertainty, or source.",
+						"title": "Comment"
+					},
+					"earliest": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Earliest possible date (terminus post quem), ISO 8601 formatted.",
+						"title": "Earliest"
+					},
+					"latest": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Latest possible date (terminus ante quem), ISO 8601 formatted. Equal to earliest for exact dates.",
+						"title": "Latest"
+					}
+				},
+				"title": "DateModel",
+				"type": "object"
+			},
+			"EntityCountResponse": {
+				"properties": {
+					"counts": {
+						"additionalProperties": {
+							"type": "integer"
+						},
+						"description": "Count of entities grouped by OpenAtlas system class.",
+						"title": "Counts",
+						"type": "object"
+					}
+				},
+				"required": [
+					"counts"
+				],
+				"title": "EntityCountResponse",
+				"type": "object"
+			},
+			"ExtensionsType": {
+				"enum": [
+					"json",
+					"ttl",
+					"xml",
+					"nt"
+				],
+				"title": "ExtensionsType",
+				"type": "string"
+			},
+			"ExternalReferenceSystemModel": {
+				"properties": {
+					"description": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Description or scope note of the reference system.",
+						"title": "Description"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"identifier": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "The clean ID inside the external system without resolver prefix.",
+						"title": "Identifier"
+					},
+					"matchType": {
+						"$ref": "#/components/schemas/MatchTypeEnum",
+						"default": "exactMatch",
+						"description": "SKOS matching property."
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"systemUrl": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Main homepage URL of the authority file provider.",
+						"title": "Systemurl"
+					},
+					"url": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Direct link to the external entity.",
+						"title": "Url"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"title": "ExternalReferenceSystemModel",
+				"type": "object"
+			},
+			"FileItem": {
+				"properties": {
+					"bounds": {
+						"anyOf": [
+							{
+								"items": {
+									"items": {
+										"type": "number"
+									},
+									"type": "array"
+								},
+								"type": "array"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Leaflet rotated image overlay bounds as three [lat, lon] corner coordinates in the form [[top_left_lat, top_left_lon], [top_right_lat, top_right_lon], [bottom_left_lat, bottom_left_lon]].",
+						"title": "Bounds"
+					},
+					"creators": {
+						"description": "Authors, photographers, or creators of the file.",
+						"items": {
+							"$ref": "#/components/schemas/AgentItem"
+						},
+						"title": "Creators",
+						"type": "array"
+					},
+					"extension": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "File extension without leading dot.",
+						"title": "Extension"
+					},
+					"fileUrl": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Direct URL to the original binary file.",
+						"title": "Fileurl"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"iiifBaseUrl": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Base URL for IIIF Image API operations (without trailing slash).",
+						"title": "Iiifbaseurl"
+					},
+					"iiifManifestUrl": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "URL to the IIIF Presentation API Manifest.",
+						"title": "Iiifmanifesturl"
+					},
+					"inheritedFrom": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "The ID of the parent entity in the archaeological hierarchy from which this image is inherited.",
+						"title": "Inheritedfrom"
+					},
+					"license": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/LicenseItem"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"description": "License details for reuse."
+					},
+					"licenseHolders": {
+						"description": "Rights holders or copyright owners.",
+						"items": {
+							"$ref": "#/components/schemas/AgentItem"
+						},
+						"title": "Licenseholders",
+						"type": "array"
+					},
+					"mimetype": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"description": "Standard IANA media type.",
+						"title": "Mimetype"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"publicShareable": {
+						"description": "Flag indicating if the file may be shown publicly.",
+						"title": "Publicshareable",
+						"type": "boolean"
+					},
+					"thumbnailUrl": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "URL to a static, pre-calculated preview image.",
+						"title": "Thumbnailurl"
+					},
+					"uuid": {
+						"format": "uuid",
+						"title": "Uuid",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"uuid",
+					"name",
+					"publicShareable",
+					"license",
+					"mimetype"
+				],
+				"title": "FileItem",
+				"type": "object"
+			},
+			"HealthErrorResponse": {
+				"properties": {
+					"status": {
+						"description": "Database connection or query failed.",
+						"enum": [
+							"error"
+						],
+						"example": "error",
+						"title": "Status",
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"title": "HealthErrorResponse",
+				"type": "object"
+			},
+			"HealthOkResponse": {
+				"properties": {
+					"status": {
+						"description": "Backend and database connection are healthy.",
+						"enum": [
+							"ok"
+						],
+						"example": "ok",
+						"title": "Status",
+						"type": "string"
+					}
+				},
+				"required": [
+					"status"
+				],
+				"title": "HealthOkResponse",
+				"type": "object"
+			},
+			"IiifInfo": {
+				"properties": {
+					"enabled": {
+						"description": "Whether IIIF integration is enabled.",
+						"title": "Enabled",
+						"type": "boolean"
+					},
+					"url": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Base URL of the IIIF Image API server.",
+						"title": "Url"
+					},
+					"version": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "IIIF Presentation API version, currently 3.",
+						"title": "Version"
+					}
+				},
+				"required": [
+					"enabled"
+				],
+				"title": "IiifInfo",
+				"type": "object"
+			},
+			"ImageProcessingInfo": {
+				"properties": {
+					"availableImageSizes": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "Dictionary mapping size names to image dimensions.",
+						"example": {
+							"table": "100px",
+							"thumbnail": "200px"
+						},
+						"title": "Availableimagesizes",
+						"type": "object"
+					},
+					"enabled": {
+						"description": "Whether image processing (thumbnail creation) is enabled.",
+						"title": "Enabled",
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"enabled"
+				],
+				"title": "ImageProcessingInfo",
+				"type": "object"
+			},
+			"LicenseItem": {
+				"properties": {
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"description": "Display name of the license.",
+						"title": "Name",
+						"type": "string"
+					},
+					"url": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Official link to the legal deed or license text.",
+						"title": "Url"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"title": "LicenseItem",
+				"type": "object"
+			},
+			"LinkedTypeItem": {
+				"properties": {
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"title": "LinkedTypeItem",
+				"type": "object"
+			},
+			"MapConfig": {
+				"properties": {
+					"clusterDisableAtZoom": {
+						"description": "Zoom level at which marker clustering is disabled.",
+						"title": "Clusterdisableatzoom",
+						"type": "integer"
+					},
+					"clusterMaxRadius": {
+						"description": "Maximum radius for marker clustering in pixels.",
+						"title": "Clustermaxradius",
+						"type": "integer"
+					},
+					"zoomDefault": {
+						"description": "Default map zoom level.",
+						"title": "Zoomdefault",
+						"type": "integer"
+					},
+					"zoomMax": {
+						"description": "Maximum allowed map zoom level.",
+						"title": "Zoommax",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"zoomDefault",
+					"zoomMax",
+					"clusterMaxRadius",
+					"clusterDisableAtZoom"
+				],
+				"title": "MapConfig",
+				"type": "object"
+			},
+			"MatchTypeEnum": {
+				"enum": [
+					"exactMatch",
+					"closeMatch"
+				],
+				"title": "MatchTypeEnum",
+				"type": "string"
+			},
+			"OpenAtlasClassEnum": {
+				"enum": [
+					"acquisition",
+					"activity",
+					"artifact",
+					"bibliography",
+					"creation",
+					"edition",
+					"external_reference",
+					"feature",
+					"file",
+					"group",
+					"human_remains",
+					"modification",
+					"move",
+					"person",
+					"place",
+					"production",
+					"reference_system",
+					"source",
+					"stratigraphic_unit",
+					"text",
+					"type"
+				],
+				"title": "OpenAtlasClassEnum",
+				"type": "string"
+			},
+			"PropertyDetail": {
+				"properties": {
+					"code": {
+						"description": "CIDOC CRM property code (e.g. 'P1').",
+						"title": "Code",
+						"type": "string"
+					},
+					"count": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Number of link instances using this property.",
+						"title": "Count"
+					},
+					"domainClassCode": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "CIDOC CRM domain class code.",
+						"title": "Domainclasscode"
+					},
+					"i18n": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PropertyI18n"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Internationalized forward labels."
+					},
+					"i18nInverse": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PropertyI18n"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Internationalized inverse labels."
+					},
+					"name": {
+						"description": "Canonical property name.",
+						"title": "Name",
+						"type": "string"
+					},
+					"nameInverse": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Canonical inverse property name.",
+						"title": "Nameinverse"
+					},
+					"rangeClassCode": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "CIDOC CRM range class code.",
+						"title": "Rangeclasscode"
+					},
+					"sub": {
+						"anyOf": [
+							{
+								"items": {
+									"type": "string"
+								},
+								"type": "array"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "List of sub-property codes inheriting from this property.",
+						"title": "Sub"
+					},
+					"super": {
+						"anyOf": [
+							{
+								"items": {
+									"type": "string"
+								},
+								"type": "array"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "List of super-property codes this property inherits from.",
+						"title": "Super"
+					}
+				},
+				"required": [
+					"name",
+					"code"
+				],
+				"title": "PropertyDetail",
+				"type": "object"
+			},
+			"PropertyI18n": {
+				"properties": {
+					"de": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "German translation.",
+						"title": "De"
+					},
+					"en": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "English translation.",
+						"title": "En"
+					},
+					"fr": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "French translation.",
+						"title": "Fr"
+					}
+				},
+				"title": "PropertyI18n",
+				"type": "object"
+			},
+			"PublicFileOverviewResponse": {
+				"properties": {
+					"data": {
+						"description": "Page of publicly shareable, licensed files.",
+						"items": {
+							"$ref": "#/components/schemas/FileItem"
+						},
+						"title": "Data",
+						"type": "array"
+					},
+					"first": {
+						"description": "URL to the first page of results.",
+						"title": "First",
+						"type": "string"
+					},
+					"last": {
+						"description": "URL to the last page of results.",
+						"title": "Last",
+						"type": "string"
+					},
+					"next": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "URL to the next page of results, if available.",
+						"title": "Next"
+					},
+					"previous": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "URL to the previous page of results, if available.",
+						"title": "Previous"
+					},
+					"totalItems": {
+						"description": "Total number of matching licensed files.",
+						"title": "Totalitems",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"data",
+					"totalItems",
+					"first",
+					"last"
+				],
+				"title": "PublicFileOverviewResponse",
+				"type": "object"
+			},
+			"ReferenceModel": {
+				"properties": {
+					"citation": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"description": "Full bibliographic citation text.",
+						"title": "Citation"
+					},
+					"class": {
+						"description": "The OpenAtlas entity class.",
+						"title": "Class",
+						"type": "string"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"pages": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"description": "Page number, range, folio, or plate reference.",
+						"title": "Pages"
+					},
+					"type": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"description": "Specific classification type.",
+						"title": "Type"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"class",
+					"type",
+					"pages",
+					"citation"
+				],
+				"title": "ReferenceModel",
+				"type": "object"
+			},
+			"SearchResponse": {
+				"properties": {
+					"data": {
+						"description": "Page of matching search results.",
+						"items": {
+							"$ref": "#/components/schemas/SearchResultItem"
+						},
+						"title": "Data",
+						"type": "array"
+					},
+					"first": {
+						"description": "URL to the first page of results.",
+						"title": "First",
+						"type": "string"
+					},
+					"last": {
+						"description": "URL to the last page of results.",
+						"title": "Last",
+						"type": "string"
+					},
+					"next": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "URL to the next page of results, if available.",
+						"title": "Next"
+					},
+					"previous": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "URL to the previous page of results, if available.",
+						"title": "Previous"
+					},
+					"totalItems": {
+						"description": "Total number of matching entities.",
+						"title": "Totalitems",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"data",
+					"totalItems",
+					"first",
+					"last"
+				],
+				"title": "SearchResponse",
+				"type": "object"
+			},
+			"SearchResultItem": {
+				"properties": {
+					"description": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"title": "Description"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"systemClass": {
+						"description": "The OpenAtlas system class name.",
+						"title": "Systemclass",
+						"type": "string"
+					},
+					"timespan": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TimeSpan"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null
+					},
+					"uuid": {
+						"format": "uuid",
+						"title": "Uuid",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"uuid",
+					"name",
+					"systemClass"
+				],
+				"title": "SearchResultItem",
+				"type": "object"
+			},
+			"SystemClassItem": {
+				"properties": {
+					"crm": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "CIDOC CRM class code (e.g. 'E21', 'E53').",
+						"title": "Crm"
+					},
+					"group": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "UI grouping category (e.g. 'actor', 'reference').",
+						"title": "Group"
+					},
+					"icon": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Icon identifier for frontend display.",
+						"title": "Icon"
+					},
+					"label": {
+						"description": "Translated label of the class.",
+						"title": "Label",
+						"type": "string"
+					},
+					"openatlasClass": {
+						"description": "Internal OpenAtlas system class name (e.g. 'place', 'person').",
+						"title": "Openatlasclass",
+						"type": "string"
+					},
+					"standardTypeId": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "ID of the root type in the hierarchy used for this class.",
+						"title": "Standardtypeid"
+					}
+				},
+				"required": [
+					"label",
+					"openatlasClass"
+				],
+				"title": "SystemClassItem",
+				"type": "object"
+			},
+			"SystemClassesResponse": {
+				"properties": {
+					"locale": {
+						"default": "en",
+						"description": "The language used for labels.",
+						"title": "Locale",
+						"type": "string"
+					},
+					"results": {
+						"description": "List of available system classes.",
+						"items": {
+							"$ref": "#/components/schemas/SystemClassItem"
+						},
+						"title": "Results",
+						"type": "array"
+					}
+				},
+				"required": [
+					"results"
+				],
+				"title": "SystemClassesResponse",
+				"type": "object"
+			},
+			"SystemInfoResponse": {
+				"properties": {
+					"apiVersions": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"description": "Mapping of supported API major versions to full release strings.",
+						"title": "Apiversions",
+						"type": "object"
+					},
+					"defaultLanguage": {
+						"description": "Default ISO language code of the project.",
+						"title": "Defaultlanguage",
+						"type": "string"
+					},
+					"iiif": {
+						"$ref": "#/components/schemas/IiifInfo",
+						"description": "IIIF server settings."
+					},
+					"imageProcessing": {
+						"$ref": "#/components/schemas/ImageProcessingInfo",
+						"description": "Image processing features and sizes."
+					},
+					"logoFileId": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Entity ID of the logo image file, if configured.",
+						"title": "Logofileid"
+					},
+					"mapConfig": {
+						"$ref": "#/components/schemas/MapConfig",
+						"description": "Map configuration parameters."
+					},
+					"moduleTime": {
+						"description": "Whether the time module (hours, minutes, seconds) is enabled.",
+						"title": "Moduletime",
+						"type": "boolean"
+					},
+					"siteName": {
+						"description": "Name of the OpenAtlas project instance.",
+						"title": "Sitename",
+						"type": "string"
+					},
+					"version": {
+						"description": "OpenAtlas Core Version",
+						"title": "Version",
+						"type": "string"
+					}
+				},
+				"required": [
+					"version",
+					"apiVersions",
+					"siteName",
+					"defaultLanguage",
+					"moduleTime",
+					"mapConfig",
+					"imageProcessing",
+					"iiif"
+				],
+				"title": "SystemInfoResponse",
+				"type": "object"
+			},
+			"SystemPropertiesResponse": {
+				"properties": {
+					"properties": {
+						"additionalProperties": {
+							"$ref": "#/components/schemas/PropertyDetail"
+						},
+						"description": "Dictionary mapping CIDOC property codes to their details.",
+						"title": "Properties",
+						"type": "object"
+					}
+				},
+				"required": [
+					"properties"
+				],
+				"title": "SystemPropertiesResponse",
+				"type": "object"
+			},
+			"TimeSpan": {
+				"properties": {
+					"end": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/DateModel"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "End of the timespan."
+					},
+					"start": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/DateModel"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Beginning of the timespan."
+					}
+				},
+				"title": "TimeSpan",
+				"type": "object"
+			},
+			"TypeCategoryEnum": {
+				"enum": [
+					"standard",
+					"custom",
+					"place",
+					"value",
+					"system",
+					"tool",
+					"tools"
+				],
+				"title": "TypeCategoryEnum",
+				"type": "string"
+			},
+			"ValidationErrorModel": {
+				"properties": {
+					"ctx": {
+						"anyOf": [
+							{
+								"type": "object"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "an optional object which contains values required to render the error message.",
+						"title": "Error context"
+					},
+					"loc": {
+						"anyOf": [
+							{
+								"items": {
+									"type": "string"
+								},
+								"type": "array"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "the error's location as a list. ",
+						"title": "Location"
+					},
+					"msg": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "a computer-readable identifier of the error type.",
+						"title": "Message"
+					},
+					"type_": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "a human readable explanation of the error.",
+						"title": "Error Type"
+					}
+				},
+				"title": "ValidationErrorModel",
+				"type": "object"
+			},
+			"VocabularyFlatItem": {
+				"properties": {
+					"category": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TypeCategoryEnum"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Categorization of the type."
+					},
+					"class": {
+						"default": "type",
+						"description": "The OpenAtlas class.",
+						"title": "Class",
+						"type": "string"
+					},
+					"classes": {
+						"description": "Entity classes this type can be assigned to (e.g. 'artifact', 'place').",
+						"items": {
+							"type": "string"
+						},
+						"title": "Classes",
+						"type": "array"
+					},
+					"description": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"title": "Description"
+					},
+					"entityCount": {
+						"default": 0,
+						"description": "Number of entities directly linked to this exact type.",
+						"title": "Entitycount",
+						"type": "integer"
+					},
+					"entityCountSubs": {
+						"default": 0,
+						"description": "Number of entities linked to any of its descendants.",
+						"title": "Entitycountsubs",
+						"type": "integer"
+					},
+					"externalReferences": {
+						"description": "Links to external authority systems (Wikidata, Getty AAT, etc.).",
+						"items": {
+							"$ref": "#/components/schemas/ExternalReferenceSystemModel"
+						},
+						"title": "Externalreferences",
+						"type": "array"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"image": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/FileItem"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Primary representative image for the type."
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"parents": {
+						"description": "Immediate parent types for breadcrumbs.",
+						"items": {
+							"$ref": "#/components/schemas/LinkedTypeItem"
+						},
+						"title": "Parents",
+						"type": "array"
+					},
+					"references": {
+						"description": "Bibliographic references and literature citations.",
+						"items": {
+							"$ref": "#/components/schemas/ReferenceModel"
+						},
+						"title": "References",
+						"type": "array"
+					},
+					"selectable": {
+						"default": true,
+						"description": "Whether this type can be directly assigned to an entity or serves only as a structural grouping node.",
+						"title": "Selectable",
+						"type": "boolean"
+					},
+					"subTypes": {
+						"description": "Direct sub-types under this node.",
+						"items": {
+							"$ref": "#/components/schemas/LinkedTypeItem"
+						},
+						"title": "Subtypes",
+						"type": "array"
+					},
+					"timespan": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TimeSpan"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"default": null,
+						"description": "Temporal validity or usage period."
+					},
+					"uuid": {
+						"format": "uuid",
+						"title": "Uuid",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"uuid",
+					"name"
+				],
+				"title": "VocabularyFlatItem",
+				"type": "object"
+			},
+			"VocabularyFlatResponse": {
+				"properties": {
+					"data": {
+						"additionalProperties": {
+							"$ref": "#/components/schemas/VocabularyFlatItem"
+						},
+						"description": "Mapping of type IDs (as strings) to their full details.",
+						"title": "Data",
+						"type": "object"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"title": "VocabularyFlatResponse",
+				"type": "object"
+			},
+			"VocabularyStandardResponse": {
+				"properties": {
+					"data": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Data",
+						"type": "array"
+					}
+				},
+				"title": "VocabularyStandardResponse",
+				"type": "object"
+			},
+			"VocabularyTreeItem": {
+				"properties": {
+					"children": {
+						"description": "Nested child nodes.",
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Children",
+						"type": "array"
+					},
+					"classes": {
+						"description": "Entity classes this type is valid for.",
+						"items": {
+							"type": "string"
+						},
+						"title": "Classes",
+						"type": "array"
+					},
+					"entityCount": {
+						"default": 0,
+						"description": "Number of entities directly linked to this exact type.",
+						"title": "Entitycount",
+						"type": "integer"
+					},
+					"entityCountSubs": {
+						"default": 0,
+						"description": "Number of entities linked to any of its descendants.",
+						"title": "Entitycountsubs",
+						"type": "integer"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"selectable": {
+						"default": true,
+						"description": "Whether this node can be selected/assigned or serves only as a category folder.",
+						"title": "Selectable",
+						"type": "boolean"
+					},
+					"uuid": {
+						"format": "uuid",
+						"title": "Uuid",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"uuid",
+					"name"
+				],
+				"title": "VocabularyTreeItem",
+				"type": "object"
+			},
+			"VocabularyTreeResponse": {
+				"properties": {
+					"custom": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Custom",
+						"type": "array"
+					},
+					"place": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Place",
+						"type": "array"
+					},
+					"standard": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Standard",
+						"type": "array"
+					},
+					"system": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "System",
+						"type": "array"
+					},
+					"tools": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Tools",
+						"type": "array"
+					},
+					"value": {
+						"items": {
+							"$ref": "#/components/schemas/VocabularyTreeItem"
+						},
+						"title": "Value",
+						"type": "array"
+					}
+				},
+				"title": "VocabularyTreeResponse",
+				"type": "object"
+			}
+		},
+		"securitySchemes": {
+			"bearerAuth": {
+				"bearerFormat": "JWT",
+				"scheme": "bearer",
+				"type": "http"
+			}
+		}
+	},
+	"info": {
+		"description": "OpenAtlas REST and Linked Open Data (LOD) API v1. Provides endpoints for entities, CIDOC CRM mapping, Linked Art profiles, controlled vocabularies (SKOS), digital assets (IIIF), and system metadata.",
+		"title": "OpenAtlas API",
+		"version": "1.0.0-beta.2"
+	},
+	"openapi": "3.1.0",
+	"paths": {
+		"/api/1/": {
+			"get": {
+				"description": "Returns the OpenAtlas API V1 root index pointing to documentation and</br>schemas.",
+				"operationId": "api_v1_root__get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApiIndexResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "API Index",
+				"tags": [
+					"System"
+				]
+			}
+		},
+		"/api/1/agents": {
+			"get": {
+				"description": "Retrieves all registered rights holders, authors, and creators.",
+				"operationId": "api_v1_metadata_agents_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AgentListResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get agents information",
+				"tags": [
+					"Metadata"
+				]
+			}
+		},
+		"/api/1/agents/{id}": {
+			"get": {
+				"description": "Retrieves information about a single rights holder or agent entity.",
+				"operationId": "api_v1_metadata_agents__int_id__get",
+				"parameters": [
+					{
+						"description": "Filter by a specific Agent ID",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "Filter by a specific Agent ID",
+							"title": "Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AgentItem"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Agent not found"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get information about an agent",
+				"tags": [
+					"Metadata"
+				]
+			}
+		},
+		"/api/1/case-studies": {
+			"get": {
+				"description": "Retrieves the hierarchical list of all project case studies.",
+				"operationId": "api_v1_metadata_case_studies_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CaseStudyListResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get case studies metadata",
+				"tags": [
+					"Metadata"
+				]
+			}
+		},
+		"/api/1/case-studies/{id}": {
+			"get": {
+				"description": "Retrieves a single case study by its ID, including its nested sub-case</br>studies.",
+				"operationId": "api_v1_metadata_case_studies__int_id__get",
+				"parameters": [
+					{
+						"description": "Filter by a specific Case Study ID",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "Filter by a specific Case Study ID",
+							"title": "Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CaseStudyItem"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Case study not found"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get case study metadata",
+				"tags": [
+					"Metadata"
+				]
+			}
+		},
+		"/api/1/entities/{entity_class}": {
+			"get": {
+				"description": "Retrieves a paginated collection of entities formatted as Linked Open Data.</br></br>This endpoint allows querying a specific system class</br>(e.g. `person`, `place`).</br>Results are returned as an OrderedCollectionPage and can be filtered by</br>various query parameters such as search strings, dates, or case studies.",
+				"operationId": "api_v1_lod_entities__string_entity_class__get",
+				"parameters": [
+					{
+						"description": "Choose one of the following classes: ",
+						"examples": {
+							"acquisition": {
+								"summary": "Acquisition (E8 Acquisition)",
+								"value": "acquisition"
+							},
+							"activity": {
+								"summary": "Activity (E7 Activity)",
+								"value": "activity"
+							},
+							"artifact": {
+								"summary": "Artifact (E22 Human-Made Object)",
+								"value": "artifact"
+							},
+							"bibliography": {
+								"summary": "Bibliography (E31 Document)",
+								"value": "bibliography"
+							},
+							"creation": {
+								"summary": "Creation (E65 Creation)",
+								"value": "creation"
+							},
+							"feature": {
+								"summary": "Feature (E18 Physical Thing)",
+								"value": "feature"
+							},
+							"file": {
+								"summary": "File (E31 Document)",
+								"value": "file"
+							},
+							"group": {
+								"summary": "Group (E74 Group)",
+								"value": "group"
+							},
+							"human_remains": {
+								"summary": "Human Remains (E20 Biological Object)",
+								"value": "human_remains"
+							},
+							"modification": {
+								"summary": "Modification (E11 Modification)",
+								"value": "modification"
+							},
+							"move": {
+								"summary": "Move (E9 Move)",
+								"value": "move"
+							},
+							"person": {
+								"summary": "Person (E21 Person)",
+								"value": "person"
+							},
+							"place": {
+								"summary": "Place (E18 Physical Thing)",
+								"value": "place"
+							},
+							"production": {
+								"summary": "Production (E12 Production)",
+								"value": "production"
+							},
+							"source": {
+								"summary": "Source (E33 Linguistic Object)",
+								"value": "source"
+							},
+							"stratigraphic_unit": {
+								"summary": "Stratigraphic Unit (E18 Physical Thing)",
+								"value": "stratigraphic_unit"
+							},
+							"type": {
+								"summary": "Type (E55 Type)",
+								"value": "type"
+							}
+						},
+						"in": "path",
+						"name": "entity_class",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/OpenAtlasClassEnum",
+							"description": "Choose one of the following classes: "
+						}
+					},
+					{
+						"description": "Filter entities by name (case-insensitive substring match).",
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by name (case-insensitive substring match).",
+							"title": "Search"
+						}
+					},
+					{
+						"description": "Field to sort by: 'name', 'startDate', or 'endDate'.",
+						"in": "query",
+						"name": "sortBy",
+						"required": false,
+						"schema": {
+							"default": "name",
+							"description": "Field to sort by: 'name', 'startDate', or 'endDate'.",
+							"enum": [
+								"name",
+								"start_date",
+								"end_date"
+							],
+							"title": "Sortby",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Sort direction: 'asc' or 'desc'.",
+						"in": "query",
+						"name": "sort",
+						"required": false,
+						"schema": {
+							"default": "asc",
+							"description": "Sort direction: 'asc' or 'desc'.",
+							"enum": [
+								"asc",
+								"desc"
+							],
+							"title": "Sort",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Number of records to return (max 100).",
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"default": 50,
+							"description": "Number of records to return (max 100).",
+							"maximum": 100,
+							"minimum": 1,
+							"title": "Limit",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Page number (starting at 1).",
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"default": 1,
+							"description": "Page number (starting at 1).",
+							"minimum": 1,
+							"title": "Page",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Filter entities with begin date on or after this date (e.g. 0400-01-01, 400, -400). Negative years are BC, year 0 does not exist.",
+						"in": "query",
+						"name": "startDate",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"pattern": "^-?([1-9]\\d{0,5}|0[1-9]\\d{0,4}|00[1-9]\\d{0,3}|000[1-9]\\d{0,2}|0000[1-9]\\d?|00000[1-9])(-\\d{2}-\\d{2})?$",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities with begin date on or after this date (e.g. 0400-01-01, 400, -400). Negative years are BC, year 0 does not exist.",
+							"title": "Startdate"
+						}
+					},
+					{
+						"description": "Filter entities with end date on or before this date (e.g. 0400-12-31, 400, -400). Negative years are BC, year 0 does not exist.",
+						"in": "query",
+						"name": "endDate",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"pattern": "^-?([1-9]\\d{0,5}|0[1-9]\\d{0,4}|00[1-9]\\d{0,3}|000[1-9]\\d{0,2}|0000[1-9]\\d?|00000[1-9])(-\\d{2}-\\d{2})?$",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities with end date on or before this date (e.g. 0400-12-31, 400, -400). Negative years are BC, year 0 does not exist.",
+							"title": "Enddate"
+						}
+					},
+					{
+						"description": "Filter entities by type ID (integer) or type UUID.",
+						"in": "query",
+						"name": "typeId",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"format": "uuid",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by type ID (integer) or type UUID.",
+							"title": "Typeid"
+						}
+					},
+					{
+						"description": "Filter entities by case study ID (integer) or case study UUID.",
+						"in": "query",
+						"name": "caseStudy",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"format": "uuid",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by case study ID (integer) or case study UUID.",
+							"title": "Casestudy"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"additionalProperties": true,
+									"properties": {
+										"@context": {
+											"default": [
+												"https://linked.art/ns/v1/linked-art.json",
+												"https://linked.art/ns/v1/search.json"
+											],
+											"items": {
+												"type": "string"
+											},
+											"title": "@Context",
+											"type": "array"
+										},
+										"id": {
+											"title": "Id",
+											"type": "string"
+										},
+										"next": {
+											"anyOf": [
+												{
+													"$ref": "#/$defs/OrderedCollectionPageRef"
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
+										},
+										"orderedItems": {
+											"items": {
+												"type": "object"
+											},
+											"title": "Ordereditems",
+											"type": "array"
+										},
+										"partOf": {
+											"$ref": "#/$defs/ParentOrderedCollection"
+										},
+										"prev": {
+											"anyOf": [
+												{
+													"$ref": "#/$defs/OrderedCollectionPageRef"
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
+										},
+										"startIndex": {
+											"title": "Startindex",
+											"type": "integer"
+										},
+										"type": {
+											"default": "OrderedCollectionPage",
+											"title": "Type",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"partOf",
+										"startIndex",
+										"orderedItems"
+									],
+									"title": "LinkedArtCollectionResponse",
+									"type": "object"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Collection response in different LOD formats with OrderedCollectionPage pagination"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Entity class not found"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get a polymorphic collection of entities",
+				"tags": [
+					"LOD"
+				]
+			}
+		},
+		"/api/1/entity/{uuid}": {
+			"get": {
+				"description": "Retrieves a single entity formatted as Linked Open Data</br>(OpenAtlas CIDOC-CRM graph).</br></br>The response format defaults to `application/ld+json`.</br>You can request other formats (like Turtle or RDF/XML) using the `Accept`</br>HTTP header.",
+				"operationId": "api_v1_lod_entity__uuid_uuid__get",
+				"parameters": [
+					{
+						"description": "Unique identifier of the entity",
+						"in": "path",
+						"name": "uuid",
+						"required": true,
+						"schema": {
+							"description": "Unique identifier of the entity",
+							"format": "uuid",
+							"title": "Uuid",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"additionalProperties": true,
+									"properties": {
+										"@context": {
+											"default": "https://linked.art/ns/v1/linked-art.json",
+											"title": "@Context",
+											"type": "string"
+										},
+										"id": {
+											"title": "Id",
+											"type": "string"
+										},
+										"type": {
+											"title": "Type",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"type"
+									],
+									"title": "LinkedArtResponse",
+									"type": "object"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Entity response in different LOD formats"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Entity not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get an LOD entity by UUID",
+				"tags": [
+					"LOD"
+				]
+			}
+		},
+		"/api/1/entity/{uuid}.{ext}": {
+			"get": {
+				"description": "Retrieves a single LOD entity with a specific format extension.</br></br>This is an alternative to using the HTTP `Accept` header.</br>By appending an extension like `.json`, `.ttl`, or `.xml` to the URL,</br>the API will automatically return the entity in the requested format.",
+				"operationId": "api_v1_lod_entity__uuid_uuid___ext__get",
+				"parameters": [
+					{
+						"description": "Unique identifier of the entity",
+						"in": "path",
+						"name": "uuid",
+						"required": true,
+						"schema": {
+							"description": "Unique identifier of the entity",
+							"format": "uuid",
+							"title": "Uuid",
+							"type": "string"
+						}
+					},
+					{
+						"description": "File extension (.json, .ttl, .xml, .nt)",
+						"examples": {
+							"json": {
+								"summary": "JSON-LD Format",
+								"value": "json"
+							},
+							"ntriples": {
+								"summary": "N-Triples Format",
+								"value": "nt"
+							},
+							"turtle": {
+								"summary": "Turtle Format",
+								"value": "ttl"
+							},
+							"xml": {
+								"summary": "RDF/XML Format",
+								"value": "xml"
+							}
+						},
+						"in": "path",
+						"name": "ext",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/ExtensionsType",
+							"description": "File extension (.json, .ttl, .xml, .nt)"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"additionalProperties": true,
+									"properties": {
+										"@context": {
+											"default": "https://linked.art/ns/v1/linked-art.json",
+											"title": "@Context",
+											"type": "string"
+										},
+										"id": {
+											"title": "Id",
+											"type": "string"
+										},
+										"type": {
+											"title": "Type",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"type"
+									],
+									"title": "LinkedArtResponse",
+									"type": "object"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Entity response in different LOD formats"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Entity not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get an LOD entity by UUID with extension",
+				"tags": [
+					"LOD"
+				]
+			}
+		},
+		"/api/1/files/entity/{id}": {
+			"get": {
+				"description": "Retrieves a page of publicly shareable files with a license connected</br>to the given entity.",
+				"operationId": "api_v1_files_entity__int_id__get",
+				"parameters": [
+					{
+						"description": "The ID of the entity.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the entity.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Number of records to return (max 100).",
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"default": 100,
+							"description": "Number of records to return (max 100).",
+							"maximum": 100,
+							"minimum": 1,
+							"title": "Limit",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Page number (starting at 1).",
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"default": 1,
+							"description": "Page number (starting at 1).",
+							"maximum": 100000,
+							"minimum": 1,
+							"title": "Page",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicFileOverviewResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get licensed files overview for an entity",
+				"tags": [
+					"Files"
+				]
+			}
+		},
+		"/api/1/files/overlays": {
+			"get": {
+				"description": "Retrieves a page of publicly shareable, licensed files that have a map</br>overlay.",
+				"operationId": "api_v1_files_overlays_get",
+				"parameters": [
+					{
+						"description": "Number of records to return (max 100).",
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"default": 100,
+							"description": "Number of records to return (max 100).",
+							"maximum": 100,
+							"minimum": 1,
+							"title": "Limit",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Page number (starting at 1).",
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"default": 1,
+							"description": "Page number (starting at 1).",
+							"maximum": 100000,
+							"minimum": 1,
+							"title": "Page",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicFileOverviewResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get files with map overlays",
+				"tags": [
+					"Files"
+				]
+			}
+		},
+		"/api/1/files/public": {
+			"get": {
+				"description": "Retrieves a page of publicly shareable files with a license.",
+				"operationId": "api_v1_files_public_get",
+				"parameters": [
+					{
+						"description": "Number of records to return (max 100).",
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"default": 100,
+							"description": "Number of records to return (max 100).",
+							"maximum": 100,
+							"minimum": 1,
+							"title": "Limit",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Page number (starting at 1).",
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"default": 1,
+							"description": "Page number (starting at 1).",
+							"maximum": 100000,
+							"minimum": 1,
+							"title": "Page",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicFileOverviewResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get licensed files overview",
+				"tags": [
+					"Files"
+				]
+			}
+		},
+		"/api/1/files/{id}/display": {
+			"get": {
+				"description": "Serves the binary image file.</br></br>If IIIF is enabled on the server and `download=false`, the client is</br>redirected (HTTP 302) to the high-performance IIIF image URL. If</br>`download=true`, the file is sent as a browser attachment download.</br>Access requires that the file has an open license and is marked as</br>publicly shareable.",
+				"operationId": "api_v1_files__int_id__display_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Set to true to force the browser to download the file instead of displaying it inline.",
+						"in": "query",
+						"name": "download",
+						"required": false,
+						"schema": {
+							"default": false,
+							"description": "Set to true to force the browser to download the file instead of displaying it inline.",
+							"title": "Download",
+							"type": "boolean"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"image/*": {
+								"schema": {
+									"format": "binary",
+									"type": "string"
+								}
+							}
+						},
+						"description": "Returns the actual image file (JPEG, PNG, etc.)"
+					},
+					"302": {
+						"description": "Redirects to the external IIIF Image API server when IIIF is enabled."
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file has no open license or is not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File not found or entity is not a file."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get image file",
+				"tags": [
+					"Files"
+				]
+			}
+		},
+		"/api/1/files/{id}/thumbnail": {
+			"get": {
+				"description": "Serves the static, pre-calculated thumbnail image.</br></br>If IIIF is enabled on the server and `download=false`, the client is</br>redirected (HTTP 302) to the pre-scaled IIIF thumbnail URL.</br>Access requires that the file has an open license and is marked as</br>publicly shareable.",
+				"operationId": "api_v1_files__int_id__thumbnail_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Set to true to force the browser to download the file instead of displaying it inline.",
+						"in": "query",
+						"name": "download",
+						"required": false,
+						"schema": {
+							"default": false,
+							"description": "Set to true to force the browser to download the file instead of displaying it inline.",
+							"title": "Download",
+							"type": "boolean"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"image/*": {
+								"schema": {
+									"format": "binary",
+									"type": "string"
+								}
+							}
+						},
+						"description": "Returns the generated thumbnail image."
+					},
+					"302": {
+						"description": "Redirects to the external IIIF thumbnail image when IIIF is enabled."
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file has no open license or is not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File or thumbnail not found on disk."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get thumbnail image",
+				"tags": [
+					"Files"
+				]
+			}
+		},
+		"/api/1/health": {
+			"get": {
+				"description": "Lightweight readiness and health probe checking database connectivity</br>without loading application settings or models.",
+				"operationId": "api_v1_root_health_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthOkResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"503": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthErrorResponse"
+								}
+							}
+						},
+						"description": "Service Unavailable"
+					}
+				},
+				"summary": "Health check",
+				"tags": [
+					"System"
+				]
+			}
+		},
+		"/api/1/iiif/annotation/{id}": {
+			"get": {
+				"description": "Returns a specific IIIF annotation.",
+				"operationId": "api_v1_iiif_annotation__int_id__get",
+				"parameters": [
+					{
+						"description": "The ID of the annotation.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the annotation.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+						"in": "query",
+						"name": "url",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"format": "uri",
+									"minLength": 1,
+									"pattern": "^https?://",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+							"title": "Url"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\"": {}
+						},
+						"description": "IIIF Annotation JSON"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file without license or not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Annotation or file not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get IIIF Annotation",
+				"tags": [
+					"IIIF"
+				]
+			}
+		},
+		"/api/1/iiif/{id}/annotation-page": {
+			"get": {
+				"description": "Returns the IIIF Presentation 3 annotation page for a file.",
+				"operationId": "api_v1_iiif__int_id__annotation_page_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+						"in": "query",
+						"name": "url",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"format": "uri",
+									"minLength": 1,
+									"pattern": "^https?://",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+							"title": "Url"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\"": {}
+						},
+						"description": "IIIF Presentation 3 Annotation Page"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file without license or not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get IIIF Annotation Page",
+				"tags": [
+					"IIIF"
+				]
+			}
+		},
+		"/api/1/iiif/{id}/canvas": {
+			"get": {
+				"description": "Returns the IIIF Presentation 3 canvas for a specific file.",
+				"operationId": "api_v1_iiif__int_id__canvas_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+						"in": "query",
+						"name": "url",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"format": "uri",
+									"minLength": 1,
+									"pattern": "^https?://",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+							"title": "Url"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\"": {}
+						},
+						"description": "IIIF Canvas JSON"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file without license or not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get IIIF Canvas",
+				"tags": [
+					"IIIF"
+				]
+			}
+		},
+		"/api/1/iiif/{id}/georeference": {
+			"get": {
+				"description": "Returns a IIIF georeference annotation page for a file.",
+				"operationId": "api_v1_iiif__int_id__georeference_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\"": {}
+						},
+						"description": "IIIF Georeference Annotation Page JSON"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file without license or not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File or georeference not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get IIIF Georeference Annotation Page",
+				"tags": [
+					"IIIF"
+				]
+			}
+		},
+		"/api/1/iiif/{id}/image": {
+			"get": {
+				"description": "Returns the IIIF Presentation 3 image annotation for a file.",
+				"operationId": "api_v1_iiif__int_id__image_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\"": {}
+						},
+						"description": "IIIF Image annotation JSON"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file without license or not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get IIIF Image",
+				"tags": [
+					"IIIF"
+				]
+			}
+		},
+		"/api/1/iiif/{id}/manifest": {
+			"get": {
+				"description": "Returns the IIIF Presentation 3 manifest for a specific file.",
+				"operationId": "api_v1_iiif__int_id__manifest_get",
+				"parameters": [
+					{
+						"description": "The ID of the file.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "The ID of the file.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+						"in": "query",
+						"name": "url",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"format": "uri",
+									"minLength": 1,
+									"pattern": "^https?://",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Base URL used to override entity links (e.g. for presentation sites); the entity ID is appended.",
+							"title": "Url"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\"": {}
+						},
+						"description": "IIIF Presentation 3 Manifest JSON"
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Forbidden: file without license or not marked as publicly shareable."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "File or annotation not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get IIIF Manifest",
+				"tags": [
+					"IIIF"
+				]
+			}
+		},
+		"/api/1/linked-art/entities/{entity_class}": {
+			"get": {
+				"description": "Retrieves a paginated collection of entities formatted as strict</br>Linked Art.",
+				"operationId": "api_v1_la_entities__string_entity_class__get",
+				"parameters": [
+					{
+						"description": "Choose one of the following classes: ",
+						"examples": {
+							"acquisition": {
+								"summary": "Acquisition (E8 Acquisition)",
+								"value": "acquisition"
+							},
+							"activity": {
+								"summary": "Activity (E7 Activity)",
+								"value": "activity"
+							},
+							"artifact": {
+								"summary": "Artifact (E22 Human-Made Object)",
+								"value": "artifact"
+							},
+							"bibliography": {
+								"summary": "Bibliography (E31 Document)",
+								"value": "bibliography"
+							},
+							"creation": {
+								"summary": "Creation (E65 Creation)",
+								"value": "creation"
+							},
+							"feature": {
+								"summary": "Feature (E18 Physical Thing)",
+								"value": "feature"
+							},
+							"file": {
+								"summary": "File (E31 Document)",
+								"value": "file"
+							},
+							"group": {
+								"summary": "Group (E74 Group)",
+								"value": "group"
+							},
+							"human_remains": {
+								"summary": "Human Remains (E20 Biological Object)",
+								"value": "human_remains"
+							},
+							"modification": {
+								"summary": "Modification (E11 Modification)",
+								"value": "modification"
+							},
+							"move": {
+								"summary": "Move (E9 Move)",
+								"value": "move"
+							},
+							"person": {
+								"summary": "Person (E21 Person)",
+								"value": "person"
+							},
+							"place": {
+								"summary": "Place (E18 Physical Thing)",
+								"value": "place"
+							},
+							"production": {
+								"summary": "Production (E12 Production)",
+								"value": "production"
+							},
+							"source": {
+								"summary": "Source (E33 Linguistic Object)",
+								"value": "source"
+							},
+							"stratigraphic_unit": {
+								"summary": "Stratigraphic Unit (E18 Physical Thing)",
+								"value": "stratigraphic_unit"
+							},
+							"type": {
+								"summary": "Type (E55 Type)",
+								"value": "type"
+							}
+						},
+						"in": "path",
+						"name": "entity_class",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/OpenAtlasClassEnum",
+							"description": "Choose one of the following classes: "
+						}
+					},
+					{
+						"description": "Filter entities by name (case-insensitive substring match).",
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by name (case-insensitive substring match).",
+							"title": "Search"
+						}
+					},
+					{
+						"description": "Field to sort by: 'name', 'startDate', or 'endDate'.",
+						"in": "query",
+						"name": "sortBy",
+						"required": false,
+						"schema": {
+							"default": "name",
+							"description": "Field to sort by: 'name', 'startDate', or 'endDate'.",
+							"enum": [
+								"name",
+								"start_date",
+								"end_date"
+							],
+							"title": "Sortby",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Sort direction: 'asc' or 'desc'.",
+						"in": "query",
+						"name": "sort",
+						"required": false,
+						"schema": {
+							"default": "asc",
+							"description": "Sort direction: 'asc' or 'desc'.",
+							"enum": [
+								"asc",
+								"desc"
+							],
+							"title": "Sort",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Number of records to return (max 100).",
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"default": 50,
+							"description": "Number of records to return (max 100).",
+							"maximum": 100,
+							"minimum": 1,
+							"title": "Limit",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Page number (starting at 1).",
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"default": 1,
+							"description": "Page number (starting at 1).",
+							"minimum": 1,
+							"title": "Page",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Filter entities with begin date on or after this date (e.g. 0400-01-01, 400, -400). Negative years are BC, year 0 does not exist.",
+						"in": "query",
+						"name": "startDate",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"pattern": "^-?([1-9]\\d{0,5}|0[1-9]\\d{0,4}|00[1-9]\\d{0,3}|000[1-9]\\d{0,2}|0000[1-9]\\d?|00000[1-9])(-\\d{2}-\\d{2})?$",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities with begin date on or after this date (e.g. 0400-01-01, 400, -400). Negative years are BC, year 0 does not exist.",
+							"title": "Startdate"
+						}
+					},
+					{
+						"description": "Filter entities with end date on or before this date (e.g. 0400-12-31, 400, -400). Negative years are BC, year 0 does not exist.",
+						"in": "query",
+						"name": "endDate",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"pattern": "^-?([1-9]\\d{0,5}|0[1-9]\\d{0,4}|00[1-9]\\d{0,3}|000[1-9]\\d{0,2}|0000[1-9]\\d?|00000[1-9])(-\\d{2}-\\d{2})?$",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities with end date on or before this date (e.g. 0400-12-31, 400, -400). Negative years are BC, year 0 does not exist.",
+							"title": "Enddate"
+						}
+					},
+					{
+						"description": "Filter entities by type ID (integer) or type UUID.",
+						"in": "query",
+						"name": "typeId",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"format": "uuid",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by type ID (integer) or type UUID.",
+							"title": "Typeid"
+						}
+					},
+					{
+						"description": "Filter entities by case study ID (integer) or case study UUID.",
+						"in": "query",
+						"name": "caseStudy",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"format": "uuid",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by case study ID (integer) or case study UUID.",
+							"title": "Casestudy"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"additionalProperties": true,
+									"properties": {
+										"@context": {
+											"default": [
+												"https://linked.art/ns/v1/linked-art.json",
+												"https://linked.art/ns/v1/search.json"
+											],
+											"items": {
+												"type": "string"
+											},
+											"title": "@Context",
+											"type": "array"
+										},
+										"id": {
+											"title": "Id",
+											"type": "string"
+										},
+										"next": {
+											"anyOf": [
+												{
+													"$ref": "#/$defs/OrderedCollectionPageRef"
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
+										},
+										"orderedItems": {
+											"items": {
+												"type": "object"
+											},
+											"title": "Ordereditems",
+											"type": "array"
+										},
+										"partOf": {
+											"$ref": "#/$defs/ParentOrderedCollection"
+										},
+										"prev": {
+											"anyOf": [
+												{
+													"$ref": "#/$defs/OrderedCollectionPageRef"
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
+										},
+										"startIndex": {
+											"title": "Startindex",
+											"type": "integer"
+										},
+										"type": {
+											"default": "OrderedCollectionPage",
+											"title": "Type",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"partOf",
+										"startIndex",
+										"orderedItems"
+									],
+									"title": "LinkedArtCollectionResponse",
+									"type": "object"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Collection response in different LOD formats with OrderedCollectionPage pagination"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Entity class not found"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get a polymorphic collection of Linked Art entities",
+				"tags": [
+					"LOD"
+				]
+			}
+		},
+		"/api/1/linked-art/entity/{uuid}": {
+			"get": {
+				"description": "Retrieves a single entity formatted as Linked Art.</br></br>The record is built directly from the Linked Art entity profiles and</br>only contains properties allowed by the Linked Art JSON schemas</br>(additionalProperties: false).",
+				"operationId": "api_v1_la_entity__uuid_uuid__get",
+				"parameters": [
+					{
+						"description": "Unique identifier of the entity",
+						"in": "path",
+						"name": "uuid",
+						"required": true,
+						"schema": {
+							"description": "Unique identifier of the entity",
+							"format": "uuid",
+							"title": "Uuid",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"additionalProperties": true,
+									"properties": {
+										"@context": {
+											"default": "https://linked.art/ns/v1/linked-art.json",
+											"title": "@Context",
+											"type": "string"
+										},
+										"id": {
+											"title": "Id",
+											"type": "string"
+										},
+										"type": {
+											"title": "Type",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"type"
+									],
+									"title": "LinkedArtResponse",
+									"type": "object"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Entity response in different LOD formats"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Entity not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get a strictly compliant Linked Art entity by UUID",
+				"tags": [
+					"LOD"
+				]
+			}
+		},
+		"/api/1/linked-art/entity/{uuid}.{ext}": {
+			"get": {
+				"description": "Retrieves a single Linked Art entity with a specific format extension.",
+				"operationId": "api_v1_la_entity__uuid_uuid___ext__get",
+				"parameters": [
+					{
+						"description": "Unique identifier of the entity",
+						"in": "path",
+						"name": "uuid",
+						"required": true,
+						"schema": {
+							"description": "Unique identifier of the entity",
+							"format": "uuid",
+							"title": "Uuid",
+							"type": "string"
+						}
+					},
+					{
+						"description": "File extension (.json, .ttl, .xml, .nt)",
+						"examples": {
+							"json": {
+								"summary": "JSON-LD Format",
+								"value": "json"
+							},
+							"ntriples": {
+								"summary": "N-Triples Format",
+								"value": "nt"
+							},
+							"turtle": {
+								"summary": "Turtle Format",
+								"value": "ttl"
+							},
+							"xml": {
+								"summary": "RDF/XML Format",
+								"value": "xml"
+							}
+						},
+						"in": "path",
+						"name": "ext",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/ExtensionsType",
+							"description": "File extension (.json, .ttl, .xml, .nt)"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"additionalProperties": true,
+									"properties": {
+										"@context": {
+											"default": "https://linked.art/ns/v1/linked-art.json",
+											"title": "@Context",
+											"type": "string"
+										},
+										"id": {
+											"title": "Id",
+											"type": "string"
+										},
+										"type": {
+											"title": "Type",
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"type"
+									],
+									"title": "LinkedArtResponse",
+									"type": "object"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Entity response in different LOD formats"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Entity not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get a strictly compliant Linked Art entity by UUID with extension",
+				"tags": [
+					"LOD"
+				]
+			}
+		},
+		"/api/1/search": {
+			"get": {
+				"description": "Searches entities across one or all OpenAtlas system classes using</br>case-insensitive substring and phonetic (`daitch_mokotoff`) matching</br>when a `search` query is provided, ranking exact matches first, prefix</br>matches second, substring matches third, and phonetic-only matches fourth</br>(tie-broken alphabetically). When `search` is omitted, results are ordered</br>by `sortBy` and `sort`. Supports filtering by system class, historical</br>date range, type ID/UUID, and case study ID/UUID.",
+				"operationId": "api_v1_frontend_search_get",
+				"parameters": [
+					{
+						"description": "Filter entities by name using case-insensitive substring and phonetic (Daitch-Mokotoff) matching.",
+						"in": "query",
+						"name": "search",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by name using case-insensitive substring and phonetic (Daitch-Mokotoff) matching.",
+							"title": "Search"
+						}
+					},
+					{
+						"description": "Field to sort by: 'name', 'startDate', or 'endDate'.",
+						"in": "query",
+						"name": "sortBy",
+						"required": false,
+						"schema": {
+							"default": "name",
+							"description": "Field to sort by: 'name', 'startDate', or 'endDate'.",
+							"enum": [
+								"name",
+								"start_date",
+								"end_date"
+							],
+							"title": "Sortby",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Sort direction: 'asc' or 'desc'.",
+						"in": "query",
+						"name": "sort",
+						"required": false,
+						"schema": {
+							"default": "asc",
+							"description": "Sort direction: 'asc' or 'desc'.",
+							"enum": [
+								"asc",
+								"desc"
+							],
+							"title": "Sort",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Number of records to return (max 100).",
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"default": 50,
+							"description": "Number of records to return (max 100).",
+							"maximum": 100,
+							"minimum": 1,
+							"title": "Limit",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Page number (starting at 1).",
+						"in": "query",
+						"name": "page",
+						"required": false,
+						"schema": {
+							"default": 1,
+							"description": "Page number (starting at 1).",
+							"minimum": 1,
+							"title": "Page",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Filter entities with begin date on or after this date (e.g. 0400-01-01, 400, -400). Negative years are BC, year 0 does not exist.",
+						"in": "query",
+						"name": "startDate",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"pattern": "^-?([1-9]\\d{0,5}|0[1-9]\\d{0,4}|00[1-9]\\d{0,3}|000[1-9]\\d{0,2}|0000[1-9]\\d?|00000[1-9])(-\\d{2}-\\d{2})?$",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities with begin date on or after this date (e.g. 0400-01-01, 400, -400). Negative years are BC, year 0 does not exist.",
+							"title": "Startdate"
+						}
+					},
+					{
+						"description": "Filter entities with end date on or before this date (e.g. 0400-12-31, 400, -400). Negative years are BC, year 0 does not exist.",
+						"in": "query",
+						"name": "endDate",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"pattern": "^-?([1-9]\\d{0,5}|0[1-9]\\d{0,4}|00[1-9]\\d{0,3}|000[1-9]\\d{0,2}|0000[1-9]\\d?|00000[1-9])(-\\d{2}-\\d{2})?$",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities with end date on or before this date (e.g. 0400-12-31, 400, -400). Negative years are BC, year 0 does not exist.",
+							"title": "Enddate"
+						}
+					},
+					{
+						"description": "Filter entities by type ID (integer) or type UUID.",
+						"in": "query",
+						"name": "typeId",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"format": "uuid",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by type ID (integer) or type UUID.",
+							"title": "Typeid"
+						}
+					},
+					{
+						"description": "Filter entities by case study ID (integer) or case study UUID.",
+						"in": "query",
+						"name": "caseStudy",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"format": "uuid",
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter entities by case study ID (integer) or case study UUID.",
+							"title": "Casestudy"
+						}
+					},
+					{
+						"description": "Optional OpenAtlas system class filter.",
+						"in": "query",
+						"name": "entityClass",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"$ref": "#/components/schemas/OpenAtlasClassEnum"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Optional OpenAtlas system class filter."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SearchResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Invalid request parameter value."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Search entities with phonetic fuzzy matching and filters",
+				"tags": [
+					"Frontend"
+				]
+			}
+		},
+		"/api/1/system/classes": {
+			"get": {
+				"description": "Retrieves all OpenAtlas classes with their labels,</br>CIDOC CRM mapping, and frontend configurations.",
+				"operationId": "api_v1_system_classes_get",
+				"parameters": [
+					{
+						"description": "Choose language for labels (e.g., 'en', 'de').",
+						"in": "query",
+						"name": "locale",
+						"required": false,
+						"schema": {
+							"default": "en",
+							"description": "Choose language for labels (e.g., 'en', 'de').",
+							"title": "Locale",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SystemClassesResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get system classes",
+				"tags": [
+					"System"
+				]
+			}
+		},
+		"/api/1/system/count/entities": {
+			"get": {
+				"description": "Retrieves system classes with a count of their instances, optionally</br>filtered by one or more case studies.",
+				"operationId": "api_v1_system_count_entities_get",
+				"parameters": [
+					{
+						"description": "Filter entity counts by one or more case study IDs.",
+						"in": "query",
+						"name": "caseStudy",
+						"required": false,
+						"schema": {
+							"description": "Filter entity counts by one or more case study IDs.",
+							"items": {
+								"type": "integer"
+							},
+							"title": "Casestudy",
+							"type": "array"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EntityCountResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get entity counts",
+				"tags": [
+					"System"
+				]
+			}
+		},
+		"/api/1/system/crm-properties": {
+			"get": {
+				"description": "Retrieves all OpenAtlas CIDOC properties actively used by the system.</br></br>Returns a dictionary keyed by the CIDOC property code (e.g. 'P1', 'P2')</br>containing the domain and range class codes, inheritance structures</br>(sub/super properties), and internationalized labels for both directions</br>(forward and inverse).",
+				"operationId": "api_v1_system_crm_properties_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SystemPropertiesResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get CIDOC properties",
+				"tags": [
+					"System"
+				]
+			}
+		},
+		"/api/1/system/info": {
+			"get": {
+				"description": "Retrieves the public configuration required to initialize the presentation</br>frontend.</br></br>This includes global settings like map configurations (zoom, clustering),</br>enabled features (time module, IIIF), and localization defaults.</br>Internal or sensitive backend configurations are explicitly excluded.",
+				"operationId": "api_v1_system_info_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SystemInfoResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get presentation frontend configuration",
+				"tags": [
+					"System"
+				]
+			}
+		},
+		"/api/1/vocabulary": {
+			"get": {
+				"description": "Retrieves a flat list of all OpenAtlas types.",
+				"operationId": "api_v1_vocabulary_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VocabularyFlatResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get flat types list",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		},
+		"/api/1/vocabulary/standard/{openatlas_class}": {
+			"get": {
+				"description": "Retrieves standard OpenAtlas types filtered by a specific</br>OpenAtlas class, formatted for hierarchical UI components.",
+				"operationId": "api_v1_vocabulary_standard__openatlas_class__get",
+				"parameters": [
+					{
+						"description": "Filter the tree by a specific OpenAtlas class.",
+						"in": "path",
+						"name": "openatlas_class",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/OpenAtlasClassEnum",
+							"description": "Filter the tree by a specific OpenAtlas class."
+						}
+					},
+					{
+						"description": "Filter types by a specific case study ID.",
+						"in": "query",
+						"name": "caseStudy",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"type": "integer"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"default": null,
+							"description": "Filter types by a specific case study ID.",
+							"title": "Casestudy"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VocabularyStandardResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get standard types tree by OpenAtlas class",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		},
+		"/api/1/vocabulary/tree": {
+			"get": {
+				"description": "Retrieves all OpenAtlas types sorted hierarchically into standard,</br>place, custom, value, and system categories.",
+				"operationId": "api_v1_vocabulary_tree_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VocabularyTreeResponse"
+								}
+							}
+						},
+						"description": "OK"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get types tree",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		},
+		"/api/1/vocabulary/tree/{openatlas_class}": {
+			"get": {
+				"description": "Retrieves all OpenAtlas types filtered by a specific OpenAtlas class.",
+				"operationId": "api_v1_vocabulary_tree__openatlas_class__get",
+				"parameters": [
+					{
+						"description": "Filter the tree by a specific OpenAtlas class.",
+						"in": "path",
+						"name": "openatlas_class",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/OpenAtlasClassEnum",
+							"description": "Filter the tree by a specific OpenAtlas class."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VocabularyTreeResponse"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get types tree by OpenAtlas class",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		},
+		"/api/1/vocabulary/{id}": {
+			"get": {
+				"description": "Retrieves information for a single vocabulary type.",
+				"operationId": "api_v1_vocabulary__int_id__get",
+				"parameters": [
+					{
+						"description": "ID of a type",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "ID of a type",
+							"title": "Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VocabularyFlatItem"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Type not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Get vocabulary type by ID",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		},
+		"/api/1/vocabulary/{id}/skos": {
+			"get": {
+				"description": "Exports a single vocabulary tree as a SKOS ConceptScheme for</br>thesaurus management tools such as SKOSMOS.</br></br>The type identified by ``id`` becomes the ``skos:ConceptScheme`` and all</br>of its descendants are exported as ``skos:Concept`` linked via</br>``skos:broader``/``skos:narrower``. The serialization format is negotiated</br>via the ``Accept`` header (defaulting to JSON-LD).",
+				"operationId": "api_v1_vocabulary__int_id__skos_get",
+				"parameters": [
+					{
+						"description": "ID of a type",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "ID of a type",
+							"title": "Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"items": {
+										"additionalProperties": true,
+										"type": "object"
+									},
+									"type": "array"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Vocabulary hierarchy exported as a SKOS graph in different RDF serialization formats."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Type not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Export vocabulary hierarchy as SKOS",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		},
+		"/api/1/vocabulary/{id}/skos.{ext}": {
+			"get": {
+				"description": "Exports a single vocabulary tree as a SKOS ConceptScheme for</br>thesaurus management tools such as SKOSMOS.</br></br>The type identified by ``id`` becomes the ``skos:ConceptScheme`` and all</br>of its descendants are exported as ``skos:Concept`` linked via</br>``skos:broader``/``skos:narrower``. The serialization format is driven by</br>the URL extension (``ttl``, ``xml``, ``json``, ``nt``).",
+				"operationId": "api_v1_vocabulary__int_id__skos__ext__get",
+				"parameters": [
+					{
+						"description": "Root ID of the vocabulary hierarchy.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"description": "Root ID of the vocabulary hierarchy.",
+							"title": "Id",
+							"type": "integer"
+						}
+					},
+					{
+						"description": "Serialization format (.ttl, .xml, .json, .nt).",
+						"examples": {
+							"json": {
+								"summary": "JSON-LD Format",
+								"value": "json"
+							},
+							"ntriples": {
+								"summary": "N-Triples Format",
+								"value": "nt"
+							},
+							"turtle": {
+								"summary": "Turtle Format",
+								"value": "ttl"
+							},
+							"xml": {
+								"summary": "RDF/XML Format",
+								"value": "xml"
+							}
+						},
+						"in": "path",
+						"name": "ext",
+						"required": true,
+						"schema": {
+							"$ref": "#/components/schemas/ExtensionsType",
+							"description": "Serialization format (.ttl, .xml, .json, .nt)."
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/ld+json": {
+								"schema": {
+									"items": {
+										"additionalProperties": true,
+										"type": "object"
+									},
+									"type": "array"
+								}
+							},
+							"application/n-triples": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"application/rdf+xml": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/turtle": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"description": "Vocabulary hierarchy exported as a SKOS graph in different RDF serialization formats."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"details": {
+											"description": "Additional debug context or resolution hints.",
+											"title": "Details",
+											"type": "object"
+										},
+										"message": {
+											"description": "Detailed explanation of the error.",
+											"title": "Message",
+											"type": "string"
+										},
+										"status": {
+											"description": "HTTP status code.",
+											"title": "Status",
+											"type": "integer"
+										},
+										"timestamp": {
+											"description": "ISO 8601 timestamp when the error occurred.",
+											"title": "Timestamp",
+											"type": "string"
+										},
+										"title": {
+											"description": "Short summary of the error type.",
+											"title": "Title",
+											"type": "string"
+										},
+										"url": {
+											"description": "The URL that caused the error.",
+											"title": "Url",
+											"type": "string"
+										}
+									},
+									"required": [
+										"title",
+										"message",
+										"url",
+										"timestamp",
+										"status"
+									],
+									"title": "ErrorResponse",
+									"type": "object"
+								}
+							}
+						},
+						"description": "Type not found."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ValidationErrorModel"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "Unprocessable Content"
+					}
+				},
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"summary": "Export vocabulary hierarchy as SKOS with format extension",
+				"tags": [
+					"Vocabulary"
+				]
+			}
+		}
+	},
+	"tags": [
+		{
+			"description": "System information, classes, and configuration.",
+			"name": "System"
+		},
+		{
+			"description": "Controlled vocabularies, type hierarchies, and SKOS exports.",
+			"name": "Vocabulary"
+		},
+		{
+			"description": "Linked Open Data endpoints (e.g. Linked.Art).",
+			"name": "LOD"
+		},
+		{
+			"description": "File display, thumbnails, and public license overviews.",
+			"name": "Files"
+		},
+		{
+			"description": "IIIF Presentation and Image API endpoints.",
+			"name": "IIIF"
+		},
+		{
+			"description": "Project metadata, agents, and case studies.",
+			"name": "Metadata"
+		},
+		{
+			"description": "Frontend search and discovery endpoints.",
+			"name": "Frontend"
+		}
+	]
+}

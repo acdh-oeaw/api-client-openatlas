@@ -1,0 +1,16 @@
+import { defineConfig } from "tsdown";
+
+export default defineConfig({
+	attw: {
+		level: "error",
+	},
+	clean: true,
+	dts: true,
+	entry: ["./src/index.ts", "./src/v0/index.ts"],
+	format: ["esm"],
+	minify: false,
+	sourcemap: true,
+	treeshake: true,
+	unbundle: true,
+	tsconfig: "./tsconfig.build.json",
+});

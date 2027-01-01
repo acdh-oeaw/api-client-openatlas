@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+
+# logs
+*.log
+
+# caches
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.swp
+
+# environment variables
+.env*
+!.env.example
