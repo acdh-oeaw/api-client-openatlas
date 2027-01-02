@@ -112,14 +112,14 @@ describe("0.4 api", { concurrency: 4 }, () => {
 		const error: unknown = await client
 			.getChainedEvents(config, { id: 999999999 })
 			.catch((e: unknown) => e);
-		assert.equal((await client.getErrorDetails(error))?.status, 404);
+		assert.equal(client.getErrorDetails(error)?.status, 404);
 	});
 
 	it("errors", async () => {
 		const error: unknown = await client
 			.queryEntities(config, { show: ["nope" as "none"], systemClasses: ["place"] })
 			.catch((e: unknown) => e);
-		const details = await client.getErrorDetails(error);
+		const details = client.getErrorDetails(error);
 		assert.equal(details?.status, 400);
 		assert.equal(details.fieldErrors[0]?.field, "show");
 	});
