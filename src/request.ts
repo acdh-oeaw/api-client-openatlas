@@ -1,4 +1,4 @@
-import { createUrl, createUrlSearchParams, request, type RequestBody } from "@acdh-oeaw/lib";
+import { createUrl, createUrlSearchParams, request } from "@acdh-oeaw/lib";
 
 import type { Config, RequestOptions } from "./config.ts";
 
@@ -128,10 +128,11 @@ export function resolveUrl(
  * Sends a request, and resolves to the response data (as determined by the descriptor's
  * `responseType`) and the headers listed in the descriptor's `responseHeaders`.
  *
- * Throws `HttpError`, `TimeoutError`, `AbortError` or `NetworkError` on failure. For a `Result`
- * instead, wrap with `result(() => send(config, descriptor))` from `@acdh-oeaw/lib`.
+ * Throws a `RequestError` on failure: `HttpError`, `TimeoutError`, `AbortError`, `NetworkError` or
+ * `ParseError`.
  *
- * Precedence for headers, `retries` and `timeout`: `options` > descriptor > `config`.
+ * Precedence for headers, `retries`, `attemptTimeout` and `timeout`: `options` > descriptor >
+ * `config`.
  */
 export async function send<TData, THeaders extends string = never>(
 	config: Config,
@@ -145,51 +146,37 @@ export async function send<TData, THeaders extends string = never>(
 		});
 	}
 
+	const attemptTimeout = options.attemptTimeout ?? config.attemptTimeout;
 	const retries = options.retries ?? descriptor.retries ?? config.retries;
 	const timeout = options.timeout ?? descriptor.timeout ?? config.timeout;
+	const { body, responseType } = descriptor;
 
-	const url = resolveUrl(config, descriptor);
-	const init = {
+	const response = await request(resolveUrl(config, descriptor), {
 		headers,
 		method: descriptor.method.toLowerCase() as Lowercase<RequestDescriptor<TData>["method"]>,
-		/** `request` JSON-encodes plain objects and arrays. */
-		...(descriptor.body !== undefined ? { body: descriptor.body as RequestBody } : {}),
+		responseType: responseType === "blob" ? "bytes" : responseType,
+		...(body instanceof FormData ? { body } : body !== undefined ? { json: body } : {}),
+		...(attemptTimeout != null ? { attemptTimeout } : {}),
 		...(config.fetch != null ? { fetch: config.fetch } : {}),
 		...(retries != null ? { retries } : {}),
 		...(options.signal != null ? { signal: options.signal } : {}),
 		...(timeout != null ? { timeout } : {}),
-	};
+	});
 
-	const result = await sendRequest(url, init, descriptor.responseType);
-	if (result.error != null) throw result.error;
+	const data =
+		responseType === "blob"
+			? new Blob([response.data as Uint8Array<ArrayBuffer>], {
+					type: response.headers.get("content-type") ?? "",
+				})
+			: response.data;
 
 	const responseHeaders = {} as Record<string, string | null>;
 	for (const name of descriptor.responseHeaders ?? []) {
-		responseHeaders[name] = result.value.headers.get(name);
+		responseHeaders[name] = response.headers.get(name);
 	}
 
 	return {
-		/** `undefined` for `responseType: "void"`, by convention of the descriptor's `TData`. */
-		data: (descriptor.responseType === "void" ? undefined : result.value.data) as TData,
+		data: data as TData,
 		headers: responseHeaders as ApiResponse<TData, THeaders>["headers"],
 	};
-}
-
-type RequestInit = Omit<Parameters<typeof request>[1], "responseType">;
-
-function sendRequest(url: URL, init: RequestInit, responseType: ResponseType) {
-	switch (responseType) {
-		case "blob": {
-			return request(url, { ...init, responseType: "blob" });
-		}
-		case "json": {
-			return request<unknown>(url, { ...init, responseType: "json" });
-		}
-		case "text": {
-			return request(url, { ...init, responseType: "text" });
-		}
-		case "void": {
-			return request(url, { ...init, responseType: "void" });
-		}
-	}
 }

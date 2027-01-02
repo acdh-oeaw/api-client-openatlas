@@ -19,7 +19,7 @@ try {
 	const { data } = await searchEntities(config, { entityClass: "place", search: "vienna" });
 	const entity = await getEntityDetails(config, { id: data.data[0].id });
 } catch (error) {
-	const details = await getErrorDetails(error);
+	const details = getErrorDetails(error);
 }
 ```
 
@@ -34,6 +34,10 @@ useQuery({
 
 const src = String(resolveUrl(config, getFileThumbnail.request({ id })));
 ```
+
+Failed requests throw a `RequestError`, e.g. `error instanceof HttpError && error.status === 404`.
+The default timeout of 10 seconds includes retries and downloading the response, so increase it for
+large responses, like `getNetwork`, or `queryEntities` without limit.
 
 ## Development
 

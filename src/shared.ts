@@ -10,4 +10,12 @@ export {
 	type ResponseType,
 	type SearchParams,
 } from "./request.ts";
-export { AbortError, HttpError, NetworkError, TimeoutError } from "@acdh-oeaw/lib";
+export {
+	AbortError,
+	HttpError,
+	isServiceUnavailableError,
+	NetworkError,
+	ParseError,
+	RequestError,
+	TimeoutError,
+} from "@acdh-oeaw/lib";

@@ -131,7 +131,7 @@ describe("v1 api", { concurrency: 4 }, () => {
 		const notFound: unknown = await client
 			.getType(config, { id: 999999999 })
 			.catch((e: unknown) => e);
-		const notFoundDetails = await client.getErrorDetails(notFound);
+		const notFoundDetails = client.getErrorDetails(notFound);
 		assert.equal(notFoundDetails?.status, 404);
 		assert.ok(notFoundDetails.message);
 		assert.ok(notFoundDetails.title);
@@ -139,7 +139,7 @@ describe("v1 api", { concurrency: 4 }, () => {
 		const invalid: unknown = await client
 			.searchEntities(config, { limit: 1000 })
 			.catch((e: unknown) => e);
-		const invalidDetails = await client.getErrorDetails(invalid);
+		const invalidDetails = client.getErrorDetails(invalid);
 		assert.equal(invalidDetails?.status, 422);
 		assert.equal(invalidDetails.fieldErrors[0]?.field, "limit");
 		assert.equal(invalidDetails.fieldErrors[0].code, "less_than_equal");

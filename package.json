@@ -37,7 +37,7 @@
 		"validate": "run-p format:check lint:check types:check types:generated:check test"
 	},
 	"dependencies": {
-		"@acdh-oeaw/lib": "^1.0.7"
+		"@acdh-oeaw/lib": "^2.0.0"
 	},
 	"devDependencies": {
 		"@acdh-oeaw/tsconfig-lib": "^1.3.0",
@@ -68,6 +68,6 @@
 		}
 	},
 	"engines": {
-		"node": ">=24"
+		"node": ">=26.12.0"
 	}
 }

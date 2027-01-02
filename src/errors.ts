@@ -35,30 +35,24 @@ export interface ErrorDetails {
 /**
  * Reads the error details of an `HttpError`, returns `null` for other errors.
  *
- * Reads a clone of the response, so the response body can still be read afterwards.
+ * `HttpError` only includes the first 4 KiB of the response body. Longer bodies cannot be parsed, and
+ * are returned as text.
  *
  * @example
  * ```ts
  * try {
  *   await searchEntities(config, { limit: 1000 });
  * } catch (error) {
- *   const details = await getErrorDetails(error);
+ *   const details = getErrorDetails(error);
  *   details?.fieldErrors; // [{ field: "limit", code: "less_than_equal", message: "..." }]
  * }
  * ```
  */
-export async function getErrorDetails(error: unknown): Promise<ErrorDetails | null> {
-	if (!HttpError.is(error)) return null;
+export function getErrorDetails(error: unknown): ErrorDetails | null {
+	if (!(error instanceof HttpError)) return null;
 
-	const { status } = error.response;
+	const { body: text, status } = error;
 	const details: ErrorDetails = { body: null, fieldErrors: [], message: null, status, title: null };
-
-	let text = "";
-	try {
-		text = await error.response.clone().text();
-	} catch {
-		/** Body already consumed or unreadable. */
-	}
 
 	if (text.trim() === "") return details;
 

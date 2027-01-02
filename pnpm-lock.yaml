@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@acdh-oeaw/lib':
-        specifier: ^1.0.7
-        version: 1.0.7
+        specifier: ^2.0.0
+        version: 2.0.0
     devDependencies:
       '@acdh-oeaw/tsconfig-lib':
         specifier: ^1.3.0
@@ -237,9 +237,9 @@ importers:
 
 packages:
 
-  '@acdh-oeaw/lib@1.0.7':
-    resolution: {integrity: sha512-/+b85c6PDPRBk8hi4cHhOU4s41xHzCjlLBKXMWNCjXLIAGQstWZeF3WcinXeJptWipWaFa7OvPBwJnPdE9JaDQ==}
-    engines: {node: '>=24'}
+  '@acdh-oeaw/lib@2.0.0':
+    resolution: {integrity: sha512-IF90KyxXSkzaLwt2hOk8CijncKCtMOW0FN0YcF0Gsz+xLw6gJaIamaD22GmcUEoi0/8ycZW5yVwU+X6qCpgqag==}
+    engines: {node: '>=26.12.0'}
 
   '@acdh-oeaw/tsconfig-lib@1.3.0':
     resolution: {integrity: sha512-9fpjKabAqNhQMCYin1isNxRFiDtnn10X3VcFEfrvhA/sVhTVsb8VJ3O4xj43x2B7Suj1DojT/o8faygJzgwXFw==}
@@ -733,6 +733,9 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
@@ -964,10 +967,6 @@ packages:
   import-without-cache@0.4.1:
     resolution: {integrity: sha512-vXoV9PjKHEednCUu01e98TkImxy67e3BJXbTIOmIq4Hyzw3IAwYRcuPkfeTzJzwyyts4kjuA73x+pWJLc4f86A==}
     engines: {node: ^22.18.0 || >=24.0.0}
-
-  is-network-error@1.3.2:
-    resolution: {integrity: sha512-PhBY86zaxNZUuWP6h13Vu5oFe0XY6/UlKzQnYFELzGVHygP3MxmvTfYSG7GN3aIab/iWudSMgjSnG9Dq+nHrgA==}
-    engines: {node: '>=16'}
 
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
@@ -1421,9 +1420,9 @@ packages:
 
 snapshots:
 
-  '@acdh-oeaw/lib@1.0.7':
+  '@acdh-oeaw/lib@2.0.0':
     dependencies:
-      is-network-error: 1.3.2
+      '@standard-schema/spec': 1.1.0
 
   '@acdh-oeaw/tsconfig-lib@1.3.0(typescript@7.1.2)':
     dependencies:
@@ -1778,6 +1777,8 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
+  '@standard-schema/spec@1.1.0': {}
+
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
@@ -1919,8 +1920,6 @@ snapshots:
   import-meta-resolve@4.2.0: {}
 
   import-without-cache@0.4.1: {}
-
-  is-network-error@1.3.2: {}
 
   isexe@2.0.0: {}
 
